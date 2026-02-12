@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useVoiceAgent } from '../hooks/useVoiceAgent';
-import { Mic, MicOff, Check, X, Plus, AlertCircle, ShoppingCart } from 'lucide-react';
+import { Mic, MicOff, Check, X, AlertCircle, ShoppingCart } from 'lucide-react';
 import { useDB } from '../db/provider';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -81,7 +81,7 @@ export const WaiterMode: React.FC = () => {
                                 <div className="item-info">
                                     <span className="qty">{item.qty}x</span>
                                     <span className="name">{item.name}</span>
-                                    {item.unknown && <AlertCircle size={14} className="unknown-icon" title="Item not found in menu" />}
+                                    {item.unknown && <AlertCircle size={14} className="unknown-icon" />}
                                 </div>
                                 <div className="item-price">
                                     <span>₹{item.subtotal || 0}</span>

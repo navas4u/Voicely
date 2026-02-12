@@ -5,7 +5,6 @@ class TranscriptionService {
     private modelName = 'Xenova/whisper-tiny.en';
     private isInitializing = false;
     private useWebSpeechAPI = false;
-    private initError: string | null = null;
 
     async init(onProgress?: (progress: any) => void) {
         if (this.transcriber || this.useWebSpeechAPI) return;
@@ -30,7 +29,6 @@ class TranscriptionService {
             console.log('Whisper model loaded successfully');
         } catch (error: any) {
             console.error('Failed to load Whisper model:', error);
-            this.initError = error.message;
 
             // Fallback to Web Speech API
             if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
@@ -53,7 +51,7 @@ class TranscriptionService {
             // Use Web Speech API fallback if Whisper failed
             if (this.useWebSpeechAPI) {
                 console.log('Using Web Speech API for transcription');
-                return await this.transcribeWithWebSpeech(audioData);
+                return await this.transcribeWithWebSpeech();
             }
 
             console.log('Starting Whisper transcription with audio data length:', audioData.length);
@@ -73,7 +71,7 @@ class TranscriptionService {
         }
     }
 
-    private async transcribeWithWebSpeech(audioData: Float32Array): Promise<string> {
+    private async transcribeWithWebSpeech(): Promise<string> {
         // Note: Web Speech API works with live audio streams, not pre-recorded audio
         // This is a limitation - we'll return a helpful message
         throw new Error('Web Speech API requires live recording. Please use browser\'s built-in speech recognition or fix network connection for Whisper model.');

@@ -2,13 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useDB } from '../db/provider';
 import {
     BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
-    PieChart, Pie, Cell, LineChart, Line, CartesianGrid
+    PieChart, Pie, Cell
 } from 'recharts';
-import { TrendingUp, CreditCard, ShoppingBag, Calendar, ArrowUpRight, ArrowDownRight } from 'lucide-react';
-import { format, startOfDay, endOfDay, subDays } from 'date-fns';
+import { TrendingUp, CreditCard, ShoppingBag, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { startOfDay, subDays } from 'date-fns';
 
 export const Dashboard: React.FC = () => {
-    const [data, setData] = useState<any[]>([]);
     const [stats, setStats] = useState({ totalSales: 0, totalExpenses: 0, topItem: '' });
     const [itemStats, setItemStats] = useState<any[]>([]);
     const db = useDB();
@@ -21,7 +20,7 @@ export const Dashboard: React.FC = () => {
                 }
             }).exec();
 
-            setData(transactions);
+
 
             // Simple aggregations
             let sales = 0;
@@ -133,7 +132,7 @@ export const Dashboard: React.FC = () => {
                                     paddingAngle={5}
                                     dataKey="value"
                                 >
-                                    {itemStats.map((entry, index) => (
+                                    {itemStats.map((_entry, index) => (
                                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                     ))}
                                 </Pie>
